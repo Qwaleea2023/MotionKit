@@ -1,0 +1,9 @@
+# Only the launcher sources and documentation belong in version control.
+*
+!.gitignore
+!README.md
+!Start.cmd
+!motionkit.py
+!review.py
+!window.py
+!LICENSE
