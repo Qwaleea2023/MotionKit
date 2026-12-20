@@ -2,6 +2,7 @@
 *
 !.gitignore
 !README.md
+!/motionkit-cover.jpg
 !Start.cmd
 !motionkit.py
 !review.py
