@@ -1,51 +1,63 @@
+**English** · [Русский](./README.ru.md) · [Español](./README.es.md) · [简体中文](./README.zh-CN.md) · [Português (Brasil)](./README.pt-BR.md) · [Deutsch](./README.de.md)
+
 ![MotionKit — Video to MoCap](./motionkit-cover.jpg)
 
 # MotionKit 0.1.0
 
-Локальная обработка коротких видеозаписей для аниматоров. Выберите фрагмент с одним человеком, настройте контакты и получите FBX, BVH, координаты суставов и синхронное видео для проверки движения. Интерфейс на русском языке.
+Turn a short video of one person into 3D animation on your Windows PC. Choose a clip, select a contact preset, and export FBX and BVH files, joint coordinates, and a synchronized video for reviewing the motion.
 
-**Windows x64 · NVIDIA · RGB MoCap + GEM-X · 30 кадров/с**
+**Windows x64 · NVIDIA GPU · RGB MoCap + GEM-X · 30 fps**
 
-MotionKit задаёт последовательность этапов, выбирает режим коррекции, запускает экспорт, строит две проекции скелета и сверяет длительность. Захват поз, решение контактов и экспорт скелета выполняет установленный отдельно [RGB MoCap от toyxyz](https://github.com/toyxyz/toyxyz_RGBMocap) с GEM-X. Работа с файлами локальная. Исходники MotionKit не содержат моделей, записей актёров или готовых анимаций.
+MotionKit runs the processing stages in order, applies your preset, starts the export, and checks the duration. It also renders two views of the skeleton alongside the footage. [RGB MoCap by toyxyz](https://github.com/toyxyz/toyxyz_RGBMocap) and GEM-X handle pose estimation, contact correction, and skeletal animation export.
 
-## Быстрый старт
+Processing runs locally. You install RGB MoCap and the model files separately. The repository contains no footage, model weights, or finished animations.
 
-1. Если установлен RGB MoCap и настроен GEM-X, переходите к шагу 3. Иначе установите Windows-версию RGB MoCap в короткий путь с доступом на запись. Запустите `install.cmd`, затем при закрытом RGB MoCap запустите `Setup_GEMX.cmd`. Ознакомьтесь с условиями поставщиков компонентов.
-2. Запустите `RGBMoCap.cmd`, выберите **GEM-X → Model Manager → Download All** и дождитесь готовности. Подробности в [инструкции по GEM-X](https://github.com/toyxyz/toyxyz_RGBMocap/blob/main/docs/models/GEMX.md). Для проверки начните с **Help → Check System**. Установка и загрузка моделей требуют интернета.
-3. Распакуйте папку `MotionKit` рядом с папкой `RGBMoCap` или `toyxyz_RGBMocap`. Запустите `Start.cmd`. Если программа спросит расположение, выберите **RGBMoCap.cmd** в установленной копии. Можно задать переменную `RGBMOCAP_HOME` с путём к этой папке. Дополнительная установка Python не требуется.
-4. Нажмите **Проверить установку**, выберите видео и выходную папку. Укажите начало и конец в секундах. Пустое поле конца означает обработку до конца записи. Для первого теста возьмите 2–5 секунд без склеек, с неподвижной камерой, видимыми стопами и кистями.
-5. Выберите режим, скелет и нажмите **Обработать видео**. Кнопка **Открыть результат** откроет файлы. Посмотрите `review.mp4`, затем импортируйте FBX в свой редактор.
+<a name="english-quick-start"></a>
 
-### Режимы
+## Quick start
 
-| Режим | Сглаживание | Опора |
-| --- | --- | --- |
-| Ходьба | Обычное | Стопы на общей плоскости |
-| Паркур | Слабое | Стопы и ладони на разных высотах |
-| Перекаты | Слабое | Стопы, ладони и тело на общей плоскости |
-| Без коррекции | Выключено | Исходный результат GEM-X |
+If you already have RGB MoCap and GEM-X set up, skip to step 3. The desktop interface is in Russian. The instructions below pair each button with its English meaning. You can also [use PowerShell](#run-from-powershell).
 
-Обрабатывается один непрерывный фрагмент длительностью от 4 до 1800 кадров, максимум 60 секунд. Для длинной записи задайте диапазон. На склейках разделяйте дубли. При скольжении, быстрых вращениях и закрытых конечностях проверьте исходный результат отдельно. Контакты оценочные. Привязка к конкретной геометрии, восстановление скрытых фаз и правка сложных трюков остаются задачами аниматора.
+1. Install the Windows build of RGB MoCap in a writable folder with a short path. Run `install.cmd`. Close RGB MoCap before running `Setup_GEMX.cmd`. Review the terms for each third-party component.
+2. Launch `RGBMoCap.cmd` and select **GEM-X → Model Manager → Download All**. Wait for the downloads to finish, then run **Help → Check System**. Installation and model downloads require internet access. See the [GEM-X setup guide](https://github.com/toyxyz/toyxyz_RGBMocap/blob/main/docs/models/GEMX.md) for details.
+3. Place the `MotionKit` folder next to `RGBMoCap` or `toyxyz_RGBMocap`. Run `Start.cmd`. If prompted, select the installed `RGBMoCap.cmd` file. You can also set `RGBMOCAP_HOME` to the folder containing that file. MotionKit uses the Python runtime bundled with RGB MoCap.
+4. Click **Проверить установку** (Check installation). Select **Видео** (Video) and **Куда сохранить** (Output folder). Set **Начало, с** (Start) and **Конец, с** (End) in seconds. Leave the end field blank to process through the end of the recording. For a first test, use a continuous 2–5 second shot from a stationary camera with both hands and feet visible.
+5. Choose a preset under **Движение** (Motion) and a skeleton under **Экспорт** (Export). Select **Добавить меш манекена в FBX** to include the mannequin mesh. Click **Обработать видео** (Process video), then **Открыть результат** (Open results). Watch `export/review.mp4` before importing the FBX into your animation editor.
 
-## Что появляется на диске
+## Contact presets
 
-Каждый запуск создаёт отдельную папку `take_…`. Экспорт не перезаписывает старые дубли.
+| Preset | Desktop label | CLI value | Smoothing | Contact model |
+| --- | --- | --- | --- | --- |
+| Walking | Ходьба | `ground` | Standard | Both feet on a single ground plane |
+| Parkour | Паркур | `parkour` | Light | Feet and palms at different heights |
+| Rolls | Перекаты | `floorwork` | Light | Feet, palms, and body on one plane |
+| Raw capture | Без коррекции | `raw` | Off | Original GEM-X motion |
 
-| Файл | Назначение |
+Process one continuous shot at a time, from 4 to 1,800 frames (up to 60 seconds). For longer recordings, set a time range. Split clips at camera cuts.
+
+If you see sliding, fast spins, or limbs disappearing behind objects, compare the corrected take with the raw capture. Contact positions are estimates. An animator still needs to match the motion to the exact obstacle geometry, reconstruct hidden poses, and refine complex stunts.
+
+## Output files
+
+Each run creates a separate `take_…` folder and keeps previous takes intact.
+
+| File | Contents |
 | --- | --- |
-| `export/soma.fbx`, `export/soma.bvh` | Движение в формате SOMA. BVH совместим с профилем Generic / Blender. В FBX возможны вспомогательные кости. |
-| `export/manny.fbx` или `export/quinn.fbx` | Выбранный манекен UE5. Меш добавляется по желанию. Скелет UEFN требует отдельного ретаргета. |
-| `export/review.mp4` | Видео без звука и проекции XY и ZY, центрированные по тазу по горизонтали. Бирюзовый обозначает анатомическую левую сторону, оранжевый — правую. Показана выбранная поза SOMA до переноса на манекен. |
-| `export/joints.csv` | Номер кадра с нуля, время в секундах и мировые координаты 77 суставов SOMA в сантиметрах, Y вверх, до смещения в начало координат при экспорте. |
-| `export/solver.json` | Отчёт решателя контактов при включённой коррекции. |
-| `report.json` | Выбранные параметры, число кадров, размеры и SHA-256 файлов. |
-| `capture/`, `process.log` | Локальный проект RGB MoCap и диагностика. Сохраните для повторной правки. |
+| `export/soma.fbx`, `export/soma.bvh` | SOMA skeleton animation. The BVH works with the Generic / Blender profile. The FBX may include helper bones. |
+| `export/manny.fbx` or `export/quinn.fbx` | Animation on the selected UE5 mannequin, optionally with its mesh. UEFN requires a separate retargeting step. |
+| `export/review.mp4` | Silent footage with XY and ZY views of the SOMA pose before mannequin retargeting. Both views track the pelvis horizontally. Teal marks the performer's left side and orange marks the right. |
+| `export/joints.csv` | Zero-based frame index, time in seconds, and world coordinates for 77 SOMA joints in centimeters, with Y up. Positions are recorded before export shifts the origin. |
+| `export/solver.json` | Contact solver report when correction is enabled. |
+| `report.json` | Run settings, frame count, file sizes, and SHA-256 checksums. |
+| `capture/`, `process.log` | Local RGB MoCap project and diagnostic log. Keep these for later edits. |
 
-В папке дубля есть исходные кадры и локальные пути. Не добавляйте её в репозиторий. Для правки контактов откройте `capture/project.json` в RGB MoCap, проверьте интервалы кистей и стоп, примените коррекцию и заново экспортируйте из RGB MoCap. Для ручной правки в Cascadeur можно выбрать манекен с мешем. Управляющий риг создаётся отдельно.
+**Keep take folders out of version control.** They contain source frames and local file paths.
 
-## Автоматизация
+To refine contacts, open `capture/project.json` in RGB MoCap. Check the contact intervals for the hands and feet, apply corrections, and export again from RGB MoCap. For manual editing in Cascadeur, export the mannequin with its mesh and set up the control rig separately.
 
-Пример запуска из PowerShell в папке MotionKit при соседней установке RGB MoCap.
+## Run from PowerShell
+
+Run these commands from the MotionKit folder with RGB MoCap installed in the adjacent `RGBMoCap` folder. The example checks the installation and processes seconds 1–4 of `clip.mp4` using the parkour preset and the Manny skeleton.
 
 ```powershell
 $env:RGBMOCAP_HOME = (Resolve-Path '..\RGBMoCap').Path
@@ -54,14 +66,21 @@ $python = Join-Path $env:RGBMOCAP_HOME 'runtime\python.exe'
 & $python -I -B -X utf8 .\motionkit.py .\clip.mp4 --start 1 --end 4 --preset parkour --target manny --out .\output
 ```
 
-Допустимы `--preset ground|parkour|floorwork|raw`, `--target soma|manny|quinn`, `--mesh` для манекенов и `--rgb` для явного пути к приложению. Код возврата 0 означает успешное завершение. При ошибке смотрите `process.log` в папке дубля. Если нет меню выбора, проверьте установку Windows и наличие `runtime/python.exe` и `cli_boot.py`.
+| Option | Values or behavior |
+| --- | --- |
+| `--preset` | `ground`, `parkour`, `floorwork`, or `raw` |
+| `--target` | `soma`, `manny`, or `quinn` |
+| `--mesh` | Include the mannequin mesh |
+| `--rgb` | Specify the RGB MoCap installation path |
 
-## Совместимость и место
+Exit code 0 indicates success. If processing fails, check `process.log` in the take folder. If the launcher does not open, verify that the Windows installation contains `runtime/python.exe` and `cli_boot.py`.
 
-На контрольной установке Windows с RTX 3080 рабочие файлы RGB MoCap и модель GEM-X занимали около 23,6 ГБ без повторного учёта жёстких ссылок, загрузочных кэшей и рабочих видео. Для установки с нуля разумно оставить 45–50 ГБ свободными. Значения зависят от версий и файловой системы. В тесте с коррекцией 3 секунды видео создали около 45 МБ рабочих данных, включая экспорт. Место на длинные записи планируйте отдельно.
+## Storage and compatibility
 
-Проверены два локальных прогона, 90 и 30 кадров, и повторный импорт FBX в Blender 4.5. Использована Windows-сборка RGB MoCap с датой манифеста 2026-11-25. Обновления CLI и формата кэша SOMA могут потребовать изменений в MotionKit. Для работы не требуются Unreal Editor, Houdini, Kimodo, MotionBricks или Cascadeur.
+On a Windows test system with an RTX 3080, RGB MoCap and the GEM-X model occupied about 23.6 GB, counting hard-linked files once and excluding download caches and footage. Allow 45–50 GB of free space for a fresh installation. Actual usage depends on the software versions and file system.
 
-## English quick start
+A three-second test clip with contact correction generated about 45 MB of working files, including exports. Reserve additional space for longer recordings.
 
-Install [RGB MoCap for Windows](https://github.com/toyxyz/toyxyz_RGBMocap) and set up GEM-X with its model files. Place MotionKit beside RGBMoCap. Run `Start.cmd` for the Russian GUI, or use the CLI above. Choose one continuous fixed-camera shot of a single person, up to 60 seconds. Use your own footage and local installation. Code for the launcher, presets, review and checks is in this folder. External software, weights and character assets remain separate.
+Testing covered two local runs of 90 and 30 frames and FBX reimport in Blender 4.5. The Windows build of RGB MoCap used for testing had a manifest dated 2026-11-25. Future changes to the CLI or SOMA cache format may require updates to MotionKit.
+
+MotionKit runs without Unreal Editor, Houdini, Kimodo, MotionBricks, or Cascadeur.

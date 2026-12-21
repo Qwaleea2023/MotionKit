@@ -2,6 +2,11 @@
 *
 !.gitignore
 !README.md
+!/README.ru.md
+!/README.es.md
+!/README.zh-CN.md
+!/README.pt-BR.md
+!/README.de.md
 !/motionkit-cover.jpg
 !Start.cmd
 !motionkit.py
